@@ -2,27 +2,23 @@ class person:
     def __init__(self, id, name, surname, age, gender):
         self.id = id
         self.name = name
-        self.surname = surname
+        self.surname= surname
         self.age = age
         self.gender = gender
 
 class student(person):
-    def __init__(self, id, name, surname, age,  gender, year, school, ):
-        self.id = id
-        self.name = name
-        self.surname = surname
-        self.age = age
-        self.gender = gender
-        self.year = year
-        self.school = school
+    def __init__(self, id, name, surname, age, gender, fakulty, year):
+        super().__init__(id, name, surname, age, gender)
+        self.obor = fakulty
+        self.rocnik = year
 
-class emloyee(person):
-    def __init__(self, id, name, surname, age, gender, position, department):
-        self.id = id
-        self.name = name
-        self.surname = surname
-        self.age = age
-        self.gender = gender
+class employeed(person):
+    def __init__(self, id, name, surname, age, gender, position, pay_grade):
+        super().__init__(id, name, surname, age, gender)
         self.position = position
-        self.department = department
-        
+        self.pay_grade = pay_grade
+
+
+jan = student(15, "Jan", "Novák", 15, "Kluk", "IT", 1)
+
+print(jan.name)
